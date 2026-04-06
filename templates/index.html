@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>E-Commerce Website</title>
+</head>
+
+<body style="font-family:Arial; margin:0; background:#f4f4f4;">
+
+<!-- Navbar -->
+
+<div style="background:#333; padding:15px; color:white;">
+
+<span style="font-size:22px; font-weight:bold;">Electronics store</span>
+
+<span style="float:right;">
+
+<a href="/" style="color:white; margin-right:15px; text-decoration:none;">Home</a>
+
+<a href="/login" style="color:white; margin-right:15px; text-decoration:none;">Login</a>
+
+<a href="/register" style="color:white; margin-right:15px; text-decoration:none;">Register</a>
+
+<a href="/cart" style="color:white; margin-right:15px; text-decoration:none;">Cart</a>
+
+<a href="/logout" style="color:white; text-decoration:none;">Logout</a>
+</span>
+
+</div>
+
+<!--new added -->
+<body style="margin:0; font-family:Arial, sans-serif;">
+
+<div style="
+  height:250px;
+  background: linear-gradient(135deg, #1cc7d0, #2da6df);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+">
+  <div>
+    <h1 style="font-size:48px; margin:0;">
+      Welcome to MyStore
+    </h1>
+    
+    <p style="margin-top:10px; font-size:18px;">
+      Best Deals on Electronics
+    </p>
+  </div>
+</div>
+
+
+
+<!-- Heading -->
+
+<h1 style="text-align:center; margin-top:30px;">Our Products</h1>
+
+<!-- Product Container -->
+<div style="
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+">
+
+{% for p in products %}
+
+<div style="
+width: 250px;
+background:white;
+margin:20px;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+text-align:center;
+">
+
+<img src="{{ url_for('static', filename='uploads/' + p['image']) }}" width="200">
+<br>
+
+<h3>{{p.name}}</h3>
+
+<p style="font-size:18px;">
+
+<span style="text-decoration:line-through; color:gray;"> Price : 
+₹ {{p.price}}
+</span>
+
+<br>
+
+<p style="color:red; font-weight:bold;">
+Discount : {{p.discount}}% OFF
+</p>
+
+<strong style="color:green; font-size:20px;">
+Final Price: ₹ {{ p.price - (p.price * p.discount / 100) }}
+</strong>
+
+</p>
+
+<!-- <p style="color:red; font-weight:bold;">
+{{p.discount}}% OFF
+</p> -->
+
+<a href="/add_cart/{{p.id}}">
+<button style="
+padding:8px 15px;
+background:orange;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+margin-right:5px;
+">
+Add to Cart
+</button>
+</a>
+
+<a href="/buy/{{p.id}}">
+<button style="
+padding:8px 15px;
+background:green;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+">
+Buy Now
+</button>
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- Footer -->
+
+<!-- <div style="
+background:#333;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:40px;
+">
+
+<p>© 2026 MyShop E-Commerce Website</p>
+
+</div> -->
+
+<!-- <div style="text-align:center; padding:20px; margin-top:40px; background:#333; color:white;">
+    <p>© 2026 Electronics Store | All Rights Reserved</p>
+    <p>Developed by Rohan</p>
+</div> -->
+
+
+<div style="
+  background:#0f172a;
+  color:white;
+  padding:40px 20px;
+  font-family:Arial;
+">
+
+  <div style="
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+  ">
+
+    <!-- About -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h3>About Us</h3>
+      <p style="font-size:14px; color:#ccc;">
+        We provide the best electronic products at affordable prices.
+        Our mission is to deliver quality and satisfaction.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h3>Contact</h3>
+      <p>Email: rohanlondhe@mystore.com</p>
+      <p>Phone: +91 9172482904</p>
+      <p>Location: Pune, India</p>
+    </div>
+
+    <!-- Links -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h3>Quick Links</h3>
+      <p><a href="/" style="color:#ccc; text-decoration:none;">Home</a></p>
+      <p><a href="/product" style="color:#ccc; text-decoration:none;">Products</a></p>
+      <p><a href="/add_cart/<int:id>" style="color:#ccc; text-decoration:none;">Cart</a></p>
+      <p><a href="/login" style="color:#ccc; text-decoration:none;">Login</a></p>
+    </div>
+
+    <!-- Social -->
+    <div style="flex:1; min-width:200px; margin:10px;">
+      <h3>Follow Us</h3>
+    <p>
+        <a href="#" style="color:#ccc; text-decoration:none;">Facebook</a><br>
+        <a href="https://www.instagram.com/rohan_londhe04?igsh=MWk5ODQ0MGJidjdneQ==" style="color:#ccc; text-decoration:none;">Instagram</a><br>
+        <a href="#" style="color:#ccc; text-decoration:none;">Twitter</a>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div style="
+    text-align:center;
+    margin-top:20px;
+    border-top:1px solid #333;
+    padding-top:10px;
+    font-size:14px;
+    color:#aaa;
+  ">
+    © 2026 MyStore | All Rights Reserved
+  </div>
+
+</div>
+</body>
+</html>

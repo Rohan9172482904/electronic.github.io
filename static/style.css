@@ -1,0 +1,258 @@
+body{
+font-family: Arial;
+background:#f4f6f9;
+margin:0;
+}
+
+.container{
+width:80%;
+margin:auto;
+padding:20px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+table th,table td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+.btn{
+background:#28a745;
+color:white;
+padding:10px 15px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.edit{
+background:#007bff;
+color:white;
+padding:6px 10px;
+border-radius:4px;
+text-decoration:none;
+}
+
+.delete{
+background:#dc3545;
+color:white;
+padding:6px 10px;
+border-radius:4px;
+text-decoration:none;
+}
+
+.form-box{
+width:400px;
+margin:auto;
+margin-top:100px;
+background:white;
+padding:30px;
+box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.form-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+.form-box button{
+width:100%;
+padding:10px;
+background:#28a745;
+color:white;
+border:none;
+}
+
+
+
+
+
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI';
+    background: #f5f7fa;
+}
+
+/* NAVBAR */
+.navbar {
+    background: #111;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.navbar a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+/* CONTAINER */
+.container {
+    padding: 30px;
+}
+
+/* PRODUCT GRID */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+/* PRICE */
+.price {
+    color: gray;
+    text-decoration: line-through;
+}
+
+.discount {
+    color: red;
+    font-size: 14px;
+}
+
+/* FINAL PRICE */
+.final {
+    color: green;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* BUTTONS */
+.btn-group {
+    margin-top: 10px;
+}
+
+.edit {
+    background: orange;
+    padding: 6px 10px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.delete {
+    background: red;
+    padding: 6px 10px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* FORM */
+.form-container {
+    width: 300px;
+    margin: auto;
+    margin-top: 50px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+}
+
+
+
+.alert{
+padding:10px;
+margin:10px;
+background:lightgreen;
+border-radius:5px;
+}
+
+
+
+
+/*  admin login page*/
+
+
+
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(to right, #667eea, #764ba2);
+}
+
+.login-container {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+button {
+    width: 95%;
+    padding: 10px;
+    background: #667eea;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5a67d8;
+}
+
+.success {
+    color: green;
+}
+
+.danger {
+    color: red;
+}

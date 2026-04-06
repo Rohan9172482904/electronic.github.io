@@ -1,0 +1,145 @@
+
+<html>
+<head>
+<title>Shopping Cart</title>
+</head>
+
+<body style="margin:0; font-family:Arial; background:#f4f4f4;">
+
+<!-- Navbar -->
+
+<div style="background:#333; color:white; padding:15px;">
+
+<span style="font-size:22px; font-weight:bold;">Electronics store</span>
+
+<span style="float:right;">
+<a href="/" style="color:white; text-decoration:none; margin-right:15px;">Home</a>
+<a href="/admin" style="color:white; text-decoration:none;">Admin</a>
+</span>
+
+</div>
+
+
+<!-- Cart Section -->
+
+<div style="width:80%; margin:auto; margin-top:40px;">
+
+<h1 style="text-align:center;">Your Cart</h1>
+
+<hr>
+
+{% if cart %}
+
+{% set total = 0 %}
+
+{% for item in cart %}
+
+<div style="
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:10px;
+box-shadow:0px 0px 8px gray;
+display:flex;
+justify-content:space-between;
+align-items:center;
+">
+
+<div>
+
+<h3>{{item.name}}</h3>
+<p style="color:green; font-size:18px;">
+₹ {{item.price}}
+</p>
+
+</div>
+
+<div>
+
+<a href="/buy/{{item.id}}">
+<button style="
+padding:8px 15px;
+background:green;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+">
+buy now
+</button>
+</a>
+
+</div>
+
+</div>
+
+{% set total = total + item.price %}
+
+{% endfor %}
+
+
+<!-- Total Price -->
+
+<div style="
+background:white;
+padding:20px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0px 0px 8px gray;
+text-align:right;
+">
+
+<h2>Total: ₹ {{total}}</h2>
+
+<a href="/">
+<button style="
+padding:10px 20px;
+background:orange;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+">
+Continue Shopping
+</button>
+</a>
+
+</div>
+
+{% else %}
+
+<h2 style="text-align:center; color:gray;">
+Your cart is empty
+</h2>
+
+{% endif %}
+
+</div>
+
+
+<br>
+
+<div style="text-align:center;">
+
+<a href="/" style="text-decoration:none; color:gray;">
+⬅ Back to Home
+</a>
+
+</div>
+
+<!-- Footer -->
+
+<div style="
+background:#333;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:50px;
+">
+
+<p>© 2026 MyShop E-Commerce</p>
+
+</div>
+
+</body>
+</html>

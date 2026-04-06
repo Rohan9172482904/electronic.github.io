@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 6px 10px;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .add-btn {
+            background: green;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: black;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        img {
+            border-radius: 5px;
+        }
+
+        .edit {
+            background: orange;
+        }
+
+        .delete {
+            background: red;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+
+
+<div style="text-align: center;">
+    <a href="/add_product" class="add-btn">➕ Add Product</a>
+</div>
+
+
+
+<!-- <a href="/add_product" class="add-btn"> Add Product</a> -->
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Discount (%)</th>
+        <th>Final Price</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for p in products %}
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>₹{{ p.price }}</td>
+        <td>{{ p.discount }}%</td>
+
+        <!-- ✅ FINAL PRICE CALCULATION -->
+        <td>
+            ₹{{ p.price - (p.price * p.discount / 100) }}
+        </td>
+
+        <td>
+            <img src="{{ url_for('static', filename='uploads/' + p.image) }}" width="70">
+        </td>
+
+        <td>
+            <a href="/edit_product/{{ p.id }}" class="edit">Edit</a>
+            <a href="/delete_product/{{ p.id }}" class="delete">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+
+
+</table>
+<br><br>
+
+<div style="text-align:center; margin-top:30px;">
+
+<a href="/">
+<button style="padding:10px 20px; background-color:green; color:white; border:none; border-radius:5px;">
+Go To Home Page
+</button>
+
+</a>
+
+</div>
+</body>
+</html>
